@@ -7,7 +7,7 @@ from PIL import Image
 CHROME=os.environ.get("CHROME") or next(iter(glob.glob("/opt/.devin/chrome/chrome/*/chrome-linux64/chrome")),None)
 FPS=15
 LIB=os.environ.get("ORGAN_LIB") or os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","library")
-HTML=r"""<!doctype html><html><body style="margin:0"><canvas id="c"></canvas><script>
+HTML=r"""<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><canvas id="c"></canvas><script>
 const EP=__EP__,TL=__TL__,IMS=__IMS__,K=__K__;const W=540,H=960,F='"Noto Sans CJK SC",sans-serif';
 const c=document.getElementById('c');c.width=W*K;c.height=H*K;const g=c.getContext('2d');
 const IM={},FR={},FPS=15;for(const k in IMS){if(typeof IMS[k]==='string'){IM[k]=new Image();IM[k].src=IMS[k];}else IM[k]=IMS[k];}
@@ -73,7 +73,7 @@ def frames(ep,d,K=1,only=None):
     T=tl[-1][1]+3.2;os.makedirs(f"{d}/frames",exist_ok=True)
     for f in glob.glob(f"{d}/frames/*"): os.remove(f)
     with sync_playwright() as p:
-        b=p.chromium.launch(executable_path=CHROME,args=["--allow-file-access-from-files"]);pg=b.new_page(viewport={"width":540*K,"height":960*K});open(f"{d}/_render.html","w").write(html);pg.goto("file://"+os.path.abspath(f"{d}/_render.html"))
+        b=p.chromium.launch(executable_path=CHROME,args=["--allow-file-access-from-files"]);pg=b.new_page(viewport={"width":540*K,"height":960*K});open(f"{d}/_render.html","w",encoding="utf-8").write(html);pg.goto("file://"+os.path.abspath(f"{d}/_render.html"))
         pg.evaluate("Promise.all([document.fonts.load('800 20px \"Noto Sans CJK SC\"'),document.fonts.load('500 20px \"Noto Sans CJK SC\"'),...Object.values(IM).filter(i=>i.decode).map(i=>i.decode())])")
         ts=only if only is not None else [i/FPS for i in range(int(T*FPS))]
         for i,t in enumerate(ts):
