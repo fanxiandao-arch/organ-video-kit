@@ -113,7 +113,11 @@ if __name__=="__main__":
     if cmd in("preview","all"): preview(ep,d)
     if cmd in("render","all"): render(ep,d,hd)
     if cmd=="bgm": bgm(ep,d,sys.argv[3],hd)
-    if cmd=="final":
+    if cmd=="final" and "--nobgm" in sys.argv:
+        render(ep,d,True);v=f"{d}/{ep['name']}_HD_1080x1920"
+        subprocess.run(["ffmpeg","-v","error","-y","-i",v+".mp4","-af","loudnorm=I=-14:TP=-1.5,aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",v+"_nobgm.mp4"],check=True)
+        os.replace(v+"_nobgm.mp4",v+".mp4");print("final (no bgm)",v+".mp4")
+    elif cmd=="final":
         render(ep,d,True);bgm(ep,d,sys.argv[3] if len(sys.argv)>3 and not sys.argv[3].startswith("--") else os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","music","river_flows_in_you.mp3"),True)
         v=f"{d}/{ep['name']}_HD_1080x1920";os.replace(v+"_配乐.mp4",v+".mp4");print("final",v+".mp4")
 

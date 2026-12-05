@@ -52,7 +52,7 @@ playwright install chromium      # 渲染用的浏览器
 - 首屏 hook：两行，第 1 行白字、第 2 行亮黄，样式固定，episode 里只写文字。
 - 配音：男性/通用器官 `zh-CN-YunjianNeural`；女性号 `zh-CN-XiaoxiaoNeural`；语速都是 `+8%`。
 - 主题色：省略 = 默认金黄；女性号固定 `{"title":["#FFE3EE","#FF8FB8","#E8457E"],"tease":"#FFD27A","kw":"#FFE14D"}`。
-- 每集只交付 1 个带配乐的 mp4。默认配乐 River Flows In You，**商用授权未确认，交付时提醒**。换音乐：`python3 tools/organ_video.py eps/<slug>/episode.json bgm <音乐文件>`。
+- 每集只交付 1 个带配乐的 mp4。默认配乐 River Flows In You，**商用授权未确认，交付时提醒**。换音乐：`python3 tools/organ_video.py eps/<slug>/episode.json bgm <音乐文件>`。不要配乐：`python3 tools/organ_video.py eps/<slug>/episode.json final --nobgm`（只保留人声并做响度标准化）。
 
 ### 2. 脚本结构（30–37 句，110–145 秒）
 主人你好 → 器官职责 → 生活钩子（具体人群/时间/动作）→ 机制（1 个真实解剖事实）→ 3 个误区 → 风险 → 隐晦点赞 → 3–5 件小事 → 隐晦收藏+转发 → 3 个危险信号 + 就医/120 → 温情收尾 → 评论区只问选题 →「下一集，我们接着聊」。
